@@ -1,37 +1,19 @@
 import { useNavigate } from "react-router-dom"
 import products from "../json/data"
-import { useContext, useEffect, useState } from "react"
-import Mycontext from "../context/Mycontext"
+import { useDispatch } from "react-redux"
+import { addItems } from "../redux/cartSlice"
 
 function Home() {
 
-  let {a,b,count} = useContext(Mycontext)
 
-  let[quantity,setQuantity] = useState(Array(products.length).fill(0))
   let navigate = useNavigate()
 
-  function addFun(index){
-    let newCount = [...quantity]
-    newCount[index] += 1
-    setQuantity(newCount)
 
+ let dispacth =useDispatch()
+
+  function addItemtoCart(product){
+    dispacth(addItems(product))
   }
-  function minusFun(){
-    setQuantity(quantity - 1)
-
-  }
-
-   function apiFun(){
-    console.log("get data");
-    
-  }
-
-  useEffect(() => {
-    console.log("home function 1st render");
-    apiFun()
-  }, [console.log("render")])
-
- 
   
 console.log("without use effect");
 
@@ -49,9 +31,7 @@ console.log("without use effect");
                 <div className="card-body">
                   <span>name:{v.name}</span><br />
                   <span>price:{v.price}</span><br />
-                  <button onClick={()=>addFun(i)}>+</button>
-                  <span>quantity : {quantity[i]}</span>
-                  <button onClick={minusFun}>-</button>
+                  <button onClick={()=>addItemtoCart(v)}>cart</button>
                 </div>
               </div>
 
@@ -59,8 +39,6 @@ console.log("without use effect");
           ))}
         </div>
       </div>
-          {count}
-          <span>{a}{b}</span>
     </div>
   )
 }

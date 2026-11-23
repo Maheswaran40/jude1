@@ -18,7 +18,6 @@ function TODO() {
         setInput("")
     }
 
-
     function shoeModal(index) {
         setViewModal(true)
         setModalInput(list.find((v, i) => i == index))
