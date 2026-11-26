@@ -20,7 +20,7 @@ console.log("without use effect");
   
   return (
     <div id="home">
-
+      <button className="btn btn-primary" onClick={()=>navigate("/cart")}>show cart</button>
 
       <div className="container">
         <div className="row">
