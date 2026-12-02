@@ -1,0 +1,131 @@
+Insert one document:
+
+db.students.insertOne({
+  name: "Arun",
+  age: 21,
+  course: "MERN",
+  city: "Trichy"
+})
+
+Insert multiple documents : 
+
+db.students.insertMany([
+  { name: "Arun", age: 21, course: "MERN" },
+  { name: "Priya", age: 22, course: "Python" },
+  { name: "Karthik", age: 20, course: "MERN" }
+])
+
+
+Find all students : db.students.find()
+
+
+Find one student : db.students.findOne() , db.students.find({ name: "Arun" })
+
+
+
+| Operator | Meaning               |
+| -------- | --------------------- |
+| `$eq`    | Equal                 |
+| `$ne`    | Not equal             |
+| `$gt`    | Greater than          |
+| `$gte`   | Greater than or equal |
+| `$lt`    | Less than             |
+| `$lte`   | Less than or equal    |
+
+
+* db.students.find({ age: { $gt: 20 } }) 
+
+* db.students.find({ age: { $gte: 21 } })
+
+* db.students.find({ age: { $lt: 21 } })
+
+* db.students.find({ age: { $ne: 21 } })
+
+
+
+AND condition :
+
+db.students.find({
+  age: 21,
+  course: "MERN"
+})
+
+
+OR condition : 
+
+db.students.find({
+  $or: [
+    { course: "MERN" },
+    { course: "Python" }
+  ]
+})
+
+
+Update one document : 
+
+db.students.updateOne(
+  { name: "Arun" },
+  { $set: { age: 22 } }
+)
+
+Update multiple documents : 
+
+db.students.updateMany(
+  { course: "MERN" },
+  { $set: { status: "Active" } }
+)
+
+
+Delete one : 
+
+db.students.deleteOne({
+  name: "Arun"
+}) 
+
+Delete multiple : 
+
+db.students.deleteMany({
+  course: "MERN"
+})
+
+Sort :
+
+Ascending : db.students.find().sort({ age: 1 })
+
+Descending : db.students.find().sort({ age: -1 })
+
+Limit :
+ 
+db.students.find().limit(5) 
+
+Skip :
+
+db.students.find().skip(5)
+
+Count :
+
+db.students.countDocuments()
+
+
+
+Easy way to remember MongoDB CRUD
+
+C → Create
+
+insertOne()
+insertMany()
+
+R → Read
+
+find()
+findOne()
+
+U → Update
+
+updateOne()
+updateMany()
+
+D → Delete
+
+deleteOne()
+deleteMany()
