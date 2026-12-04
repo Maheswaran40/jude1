@@ -4,16 +4,19 @@ const app = express()
 const dotenv = require("dotenv")
 dotenv.config()
 
-
 const connectDB =require("./config/db")
 connectDB()
 
+const cors = require("cors")
+app.use(cors())
+
+app.use(express.json())
+
+const userRoutes =require("./routes/userRoutes")
+app.use("/api",userRoutes)
+
 app.get("/",(req,res)=>{
     res.status(200).end("express server")
-})
-
-app.get("/about",(req,res)=>{
-    res.status(200).end("welcome to about page")
 })
 
 app.listen(3000,()=>console.log("express server is running"))
