@@ -2,6 +2,15 @@
 const userModel = require("../model/userModel")
 const bcrypt = require("bcrypt")
 
+const jwt = require("jsonwebtoken")
+
+const getCookieOptions = () => ({
+  httpOnly: true,
+  sameSite:"lax",
+  path: "/",
+  maxAge: 24 * 60 * 60 * 1000,
+});
+
 async function addData(req, res) {
     try {
 
@@ -56,6 +65,15 @@ async function loginFun(req, res) {
                 error: "Invalid email or password"
             })
         }
+
+
+        const token = jwt.sign(
+            { id: data._id },
+            process.env.JWT_KEY,
+            { expiresIn: "1d" }
+        );
+
+        res.cookie("token",token,getCookieOptions())
 
         // 3. Login successful
         return res.status(200).json({

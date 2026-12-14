@@ -7,6 +7,9 @@ dotenv.config()
 const connectDB =require("./config/db")
 connectDB()
 
+const cookieParser = require("cookie-parser");
+app.use(cookieParser());
+
 const cors = require("cors")
 app.use(cors())
 
