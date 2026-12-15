@@ -74,12 +74,14 @@ async function loginFun(req, res) {
         );
 
         res.cookie("token",token,getCookieOptions())
+        console.log("token",token);
 
         // 3. Login successful
         return res.status(200).json({
             success: true,
             message: "Login successful"
         })
+        
 
     }
     catch (err) {

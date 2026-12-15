@@ -21,6 +21,8 @@ const auth = (req,res,next)=>{
         req.data = decoded;
 
         next();
+        console.log("middleware");
+        
 
     }
     catch(err){
