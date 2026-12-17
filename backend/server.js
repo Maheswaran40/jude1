@@ -11,7 +11,7 @@ const cookieParser = require("cookie-parser");
 app.use(cookieParser());
 
 const cors = require("cors")
-app.use(cors({ origin: "http://localhost:5173",
+app.use(cors({ origin: "https://judeacademy.vercel.app/",
     credentials: true}))
 
 app.use(express.json({ limit: "10mb" }));
